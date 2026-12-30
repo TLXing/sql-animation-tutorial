@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL 查询交互式动画学习教程 · 38 课</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SQL</div>
+      <div>
+        <div class="brand-title">查询动画实验室</div>
+        <div class="brand-sub">从零基础到进阶 · 38 课</div>
+      </div>
+    </div>
+    <div class="toc-scroll">
+      <div class="toc-group">
+        <div class="toc-group-title"><span>零基础</span><em>01 – 20</em></div>
+        <div id="tocBasic" class="toc-list"></div>
+      </div>
+      <div class="toc-group">
+        <div class="toc-group-title"><span>进阶</span><em>21 – 38</em></div>
+        <div id="tocAdvanced" class="toc-list"></div>
+      </div>
+    </div>
+    <div class="sidebar-foot">双击 index.html 即可离线使用<br>（需联网加载 CDN 依赖）</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="lesson-heading">
+        <span class="lesson-number" id="lessonNo">01</span>
+        <div>
+          <h1 id="lessonTitle">先认识表</h1>
+          <div class="lesson-meta"><span id="lessonGroup">零基础</span> · <span id="stepCount">0 个动画微步骤</span></div>
+        </div>
+      </div>
+      <div class="phase-box">
+        <span class="phase-dot"></span>
+        <span id="phaseBadge">准备就绪</span>
+      </div>
+    </header>
+
+    <section class="panel-block sql-block">
+      <div class="section-label">
+        <span>SQL 语句</span>
+        <span class="label-hint" id="orderHint">数字 = 实际执行顺序，文字保持书写顺序</span>
+      </div>
+
+      <div id="sqlDisplay" class="sql-display"></div>
+
+      <div id="sqlEditor" class="sql-editor" hidden>
+        <textarea id="sqlInput" spellcheck="false" rows="4" aria-label="SQL 编辑器"></textarea>
+        <div class="editor-actions">
+          <button id="parseBtn" class="btn btn-primary">解析并生成动画</button>
+          <button id="resetSqlBtn" class="btn btn-ghost">恢复默认语句</button>
+          <span id="parseMsg" class="parse-msg"></span>
+        </div>
+      </div>
+
+      <div id="examples" class="examples" hidden></div>
+    </section>
+
+    <section class="panel-block stage-block">
+      <div class="section-label">
+        <span>动画舞台</span>
+        <span class="label-hint">黄色=扫描中 · 绿色=保留 · 红色=淘汰 · 紫色=聚合/窗口计算 · 投影线按列着色</span>
+      </div>
+      <div id="stage" class="stage"></div>
+    </section>
+
+    <section class="controls">
+      <div class="control-buttons">
+        <button id="btnStart" class="icon-btn" title="回到开头">⏮</button>
+        <button id="btnPrev" class="icon-btn" title="上一步">◀</button>
+        <button id="btnPlay" class="icon-btn play" title="播放/暂停">▶</button>
+        <button id="btnNext" class="icon-btn" title="下一步">▶|</button>
+        <button id="btnEnd" class="icon-btn" title="跳到结尾">⏭</button>
+      </div>
+      <div class="progress-wrap">
+        <input type="range" id="progress" min="0" max="1000" value="0" aria-label="动画进度">
+        <div class="step-info" id="stepInfo">步骤 0 / 0</div>
+      </div>
+      <div class="speed-wrap">
+        <span>速度</span>
+        <div class="speed-buttons">
+          <button class="speed-btn" data-speed="0.5">0.5x</button>
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="2">2x</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes-grid">
+      <div class="panel-block note-card">
+        <h3>本课知识点</h3>
+        <div id="notesText" class="note-text"></div>
+      </div>
+      <div class="panel-block note-card">
+        <h3>书写顺序 vs 实际执行顺序</h3>
+        <div id="orderCompare" class="order-compare"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js"></script>
+<script src="https://unpkg.com/node-sql-parser/umd/mysql.umd.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/aggregate.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
